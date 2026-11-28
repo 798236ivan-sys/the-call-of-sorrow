@@ -1,0 +1,16 @@
+services:
+  game:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      CORS_ORIGIN: "*"
+      DATABASE_PATH: /data/cos.sqlite
+    volumes:
+      - cos-data:/data
+
+volumes:
+  cos-data:

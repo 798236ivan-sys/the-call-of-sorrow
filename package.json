@@ -1,0 +1,24 @@
+{
+  "name": "the-call-of-sorrow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Call of Sorrow — browser PvP math duel (3D)",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n client,server -c blue,green \"npm run dev -w @cos/client\" \"npm run dev -w @cos/server\"",
+    "build": "npm run build -w @cos/shared && npm run build -w @cos/client && npm run build -w @cos/server",
+    "test": "npm run test -w @cos/shared",
+    "test:all": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

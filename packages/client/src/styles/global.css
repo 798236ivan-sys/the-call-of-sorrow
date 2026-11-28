@@ -1,0 +1,96 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f0a12;
+  --surface: #1a1220;
+  --accent: #c9a227;
+  --text: #f2ebe3;
+  --muted: #a89b8c;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at top, #2a1a30, var(--bg));
+  color: var(--text);
+}
+
+.screen {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.title {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.tagline {
+  text-align: center;
+  color: var(--muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+.field input {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #3d3048;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: block;
+  text-align: center;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn.primary {
+  background: linear-gradient(180deg, #e0b84a, var(--accent));
+  color: #1a1008;
+}
+
+.btn.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid #4a3d55;
+}
+
+.rules {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.rules ul {
+  padding-left: 1.2rem;
+  margin: 0.5rem 0 0;
+}
