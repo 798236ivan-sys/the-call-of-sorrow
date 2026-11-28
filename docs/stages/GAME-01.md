@@ -25,7 +25,19 @@
 
 ## Статус
 
-Заполняется после коммита и прогона тестов.
+**PASS** (2025-11-28)
+
+| Проверка | Результат |
+| --- | --- |
+| `npm test` | 28/28 |
+| `npm run build -w @cos/shared` | OK |
+| `npm run build -w @cos/client` | OK |
+| `npm run build -w @cos/server` | OK |
+| `GET /health` | OK, `balance` в ответе |
+
+**Коммит:** `8dbb93d2b614d6ebb79b7327e30a520d36f73705`
+
+**Репозиторий:** https://github.com/798236ivan-sys/the-call-of-sorrow
 
 ## Известные ограничения
 
