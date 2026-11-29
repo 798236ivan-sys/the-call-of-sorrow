@@ -65,4 +65,13 @@
 
 ## Коммит
 
-Заполняется после push.
+`ced05584e8cf40ac98fda4c3f6441f68b583e6dd`
+
+## Критические npm-уязвимости (GAME-02)
+
+| Пакет | Severity | Контекст |
+| --- | --- | --- |
+| `tinypool` (Vitest) | critical | только dev-тесты, не продакшен |
+| `@vitest/mocker` | moderate | только dev-тесты |
+
+Полный `npm audit` / обновление Vitest — **GAME-07**.
