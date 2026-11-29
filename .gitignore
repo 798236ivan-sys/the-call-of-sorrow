@@ -4,6 +4,7 @@ build/
 coverage/
 .playwright/
 test-results/
+playwright-report/
 *.log
 .env
 .env.*
@@ -12,7 +13,8 @@ test-results/
 Thumbs.db
 *.sqlite
 *.sqlite-journal
-packages/client/public/models/
+cos-kaykit-char/
+cos-kaykit-med/
 packages/client/public/audio/
 .idea/
 .vscode/*

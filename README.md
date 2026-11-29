@@ -21,6 +21,7 @@ npm run dev
 ```
 
 - Клиент: http://localhost:5173  
+- **GAME-02 демо арены:** http://localhost:5173/debug/arena  
 - API / health: http://localhost:3001/health  
 
 Скопируйте `.env.example` в `.env` при необходимости.

@@ -11,10 +11,12 @@
     "build": "npm run build -w @cos/shared && npm run build -w @cos/client && npm run build -w @cos/server",
     "test": "npm run test -w @cos/shared",
     "test:all": "npm run test --workspaces --if-present",
+    "test:client": "npm run test -w @cos/client",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "concurrently": "^9.2.0",
     "typescript": "^5.9.2"
   },

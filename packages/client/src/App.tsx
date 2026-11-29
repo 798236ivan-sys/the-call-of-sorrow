@@ -1,5 +1,6 @@
 import { GAME_BALANCE } from '@cos/shared';
 import { Link, Route, Routes } from 'react-router-dom';
+import { ArenaDebugPage } from './pages/ArenaDebugPage';
 
 function HomePage() {
   return (
@@ -16,6 +17,9 @@ function HomePage() {
         </button>
         <Link className="btn secondary" to="/join">
           Присоединиться к дуэли
+        </Link>
+        <Link className="btn secondary" to="/debug/arena">
+          Демо арены (GAME-02)
         </Link>
       </div>
       <section className="rules" aria-labelledby="rules-heading">
@@ -49,6 +53,7 @@ export function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/join" element={<JoinPlaceholder />} />
       <Route path="/room/:code" element={<JoinPlaceholder />} />
+      <Route path="/debug/arena" element={<ArenaDebugPage />} />
     </Routes>
   );
 }
