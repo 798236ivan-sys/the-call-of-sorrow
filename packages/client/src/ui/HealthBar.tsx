@@ -32,7 +32,7 @@ export function HealthBar({ name, side, hp, maxHp }: HealthBarProps) {
   }, [hp, maxHp]);
 
   return (
-    <div className={`hp-bar hp-${side}`}>
+    <div className={`hp-bar hp-${side === 'left' ? 'left' : 'right'}`}>
       <div className="hp-name">{name}</div>
       <div className="hp-track" role="progressbar" aria-valuenow={displayHp} aria-valuemin={0} aria-valuemax={maxHp}>
         <div className="hp-fill" style={{ width: `${pct}%` }} />

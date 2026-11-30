@@ -2,13 +2,14 @@ import { PerspectiveCamera } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useImperativeHandle, useRef, forwardRef } from 'react';
 import * as THREE from 'three';
+import { ARENA_LAYOUT } from './arenaConstants.js';
 
 export interface BattleCameraApi {
   shake: (intensity: number, ms: number) => void;
 }
 
-const BASE = new THREE.Vector3(0, 3.2, 9.5);
-const LOOK = new THREE.Vector3(0, 1.2, 0);
+const BASE = new THREE.Vector3(...ARENA_LAYOUT.camera.position);
+const LOOK = new THREE.Vector3(...ARENA_LAYOUT.camera.lookAt);
 
 export const BattleCamera = forwardRef<BattleCameraApi>(function BattleCamera(_, ref) {
   const cam = useRef<THREE.PerspectiveCamera>(null);
@@ -24,7 +25,7 @@ export const BattleCamera = forwardRef<BattleCameraApi>(function BattleCamera(_,
     const c = cam.current;
     if (!c) return;
     const now = performance.now();
-    let offset = new THREE.Vector3();
+    const offset = new THREE.Vector3();
     if (now < shakeRef.current.until) {
       const k = shakeRef.current.power;
       offset.set(
@@ -42,9 +43,9 @@ export const BattleCamera = forwardRef<BattleCameraApi>(function BattleCamera(_,
       ref={cam}
       makeDefault
       position={BASE.toArray()}
-      fov={42}
+      fov={ARENA_LAYOUT.camera.fov}
       near={0.1}
-      far={120}
+      far={80}
     />
   );
 });

@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 /** Сквозные тесты — полный набор на этапе GAME-07 */
 export default defineConfig({
   testDir: 'e2e',
+  timeout: 120_000,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

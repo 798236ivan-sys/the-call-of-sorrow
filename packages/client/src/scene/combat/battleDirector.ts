@@ -3,6 +3,7 @@ import { pickAttackClip } from './animationMap.js';
 import { KAYKIT_CLIPS } from './animationMap.js';
 import { playDefeat, playHit, playShield, playSuper, playSwing, playVictory } from './sfx.js';
 import type { FighterApi } from '../Fighter.js';
+import { ARENA_LAYOUT } from '../arenaConstants.js';
 
 const delay = (s: number) => new Promise<void>((r) => setTimeout(r, s * 1000));
 
@@ -40,7 +41,7 @@ async function singleAttack(
   const attackMs = level === 3 ? 1.35 : level === 2 ? 1.15 : 1;
   await attacker.play(KAYKIT_CLIPS.windup, { loop: false, timeScale: attackMs });
   await attacker.play(KAYKIT_CLIPS.approach, { loop: true, timeScale: 1.1 + level * 0.1 });
-  const meet = attacker.moveToward(defender, 1.35, 0.55);
+  const meet = attacker.moveToward(defender, ARENA_LAYOUT.approachGap, 0.55);
   const strikeClip = pickAttackClip(attackerRole, level);
   attacker.play(strikeClip, { loop: false, timeScale: attackMs });
   playSwing(level);
